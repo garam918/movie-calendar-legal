@@ -22,12 +22,13 @@
   <main id="main" class="frame">
     <header class="document-header">
       <h1>개인정보처리방침</h1>
-      <p>가람랩(Garam Lab) · 시행일 <time datetime="2026-12-19">2026년 12월 19일</time></p>
+      <p>가람랩(Garam Lab) · 시행일 <time datetime="2026-12-24">2026년 12월 24일</time></p>
     </header>
     <div class="document-layout">
       <nav class="contents" aria-label="개인정보처리방침 목차">
         <a href="#app">앱에서 사용하는 정보</a>
-        <a href="#firebase">Firebase와 정보 처리 위치</a>
+        <a href="#firebase">처리위탁과 국외 이전</a>
+        <a href="#analytics-sharing">앱 이용 통계의 제3자 제공</a>
         <a href="#web">웹 방문과 문의</a>
         <a href="#retention">보관과 삭제</a>
         <a href="#requests">권리 행사와 연락처</a>
@@ -36,64 +37,95 @@
       <article>
         <section aria-labelledby="app">
           <h2 id="app">앱에서 사용하는 정보</h2>
-          <p>가람랩은 MovieCalendar의 한국 극장 개봉 일정과 관심목록, 알림 기능을 제공하기 위해 아래 정보를 처리합니다. 로그인 없이 개봉 일정을 보고 관심목록을 사용할 수 있습니다.</p>
+          <p>가람랩은 만 16세 이상 이용자를 대상으로 MovieCalendar의 한국 극장 개봉 일정, 관심목록, 알림 기능을 제공합니다. 로그인 없이도 개봉 일정을 보고 관심목록을 사용할 수 있습니다.</p>
           <dl>
             <dt>기기에 저장하는 정보</dt>
             <dd>관심 영화와 팔로우한 인물의 식별자, 알림 설정과 예약 기록을 기기에 보관합니다. 저장한 항목을 표시하고 기기에서 개봉 알림을 예약하는 데 사용합니다. 검색어는 기기에서 내려받은 영화 목록을 검색하는 데 사용합니다.</dd>
             <dt>로그인 정보</dt>
-            <dd>이메일, Google 또는 Apple로 로그인할 때 Firebase Authentication이 로그인 방법, 계정 식별자, 이메일과 인증 토큰을 처리합니다. 이메일로 가입·로그인하거나 계정 삭제를 위해 다시 인증할 때 입력한 비밀번호는 Firebase Authentication에 전송합니다. 앱은 비밀번호를 기기 저장소나 Cloud Firestore에 저장하지 않습니다. Firebase Authentication은 주소 확인과 비밀번호 재설정에 필요한 링크를 이메일로 보냅니다. IP 주소와 브라우저·앱 접속 정보는 인증 보안에도 사용됩니다. Apple 로그인은 해당 기능이 활성화된 iOS 앱에서 제공됩니다.</dd>
+            <dd>Google 또는 Apple로 처음 로그인할 때 MovieCalendar 계정이 생성됩니다. 이미 등록된 이메일 계정은 이메일과 비밀번호로 로그인할 수 있습니다. Firebase Authentication은 로그인 방법, 계정 식별자, 이메일, 인증 토큰과 로그인 제공업체에서 전달한 표시 이름을 처리합니다. 표시 이름과 이메일은 앱의 계정 정보 화면에 표시합니다. 이메일 로그인 또는 계정 삭제를 위한 재인증에서 입력한 비밀번호는 암호화된 연결로 Firebase Authentication에 직접 전송합니다. 등록된 이메일 계정의 주소 확인이나 비밀번호 재설정이 필요한 경우 Firebase Authentication이 이메일로 링크를 보냅니다. 접속 IP 주소와 앱·브라우저 정보는 인증 보안에 사용됩니다. Apple 로그인은 해당 기능이 활성화된 iOS 앱에서 제공됩니다.</dd>
             <dt>기기 간 동기화</dt>
             <dd>로그인 계정의 Firebase 사용자 식별자에 연결해 관심 영화와 팔로우 인물의 식별자 및 저장·해제 상태, 알림 사용 여부와 시각, 변경 순서와 중복 처리를 확인하는 기록을 Cloud Firestore에 저장합니다. 같은 계정의 다른 기기에서 이 정보를 불러올 수 있습니다. 게스트 목록과 설정은 이용자가 계정에 복사하기로 선택하면 동기화됩니다.</dd>
             <dt>푸시 서비스 등록</dt>
             <dd>Firebase Cloud Messaging(FCM)은 앱을 시작할 때 앱 설치 식별자와 푸시 등록 토큰을 만들거나 갱신할 수 있습니다. iOS는 이 과정에서 Apple 푸시 알림 서비스에도 등록합니다. 이 등록은 기기에서 알림 표시를 허용하는 절차와 별개로 시작될 수 있습니다. 푸시 발송 서버는 개별 기기의 등록 토큰을 저장하지 않으며, FCM의 알림 주제로 메시지를 보냅니다. 계정에 동기화한 관심목록은 위에서 안내한 Cloud Firestore에 저장됩니다.</dd>
             <dt>개봉일 변경 푸시 알림</dt>
-            <dd>변경 알림과 기기 알림을 허용하면 앱은 관심 영화별 알림 주제를 구독합니다. 발송 서버는 영화 제목과 개봉일 변경 내용을 해당 주제로 보냅니다. 백그라운드 알림 검증을 지원하는 iOS 버전은 메시지를 받은 뒤 현재 사용 중인 계정 또는 게스트 관심목록과 알림 설정을 확인하고 표시합니다. 영화 제목의 잠금 화면 노출은 기기 알림 설정을 따릅니다. 관심 영화 해제, 로그아웃, 설정 변경 후에는 현재 설정에 필요한 주제만 유지하며, 연결이 끊겨 구독 변경에 실패하면 다시 시도합니다.</dd>
+            <dd>변경 알림과 기기 알림을 허용하면 앱은 관심 영화별 알림 주제를 FCM에 등록합니다. 이 등록에는 영화별 주제와 기기의 푸시 등록 정보가 사용되며, 게스트도 알림을 이용할 수 있습니다. 발송 서버는 영화 제목과 개봉일 변경 내용을 해당 주제로 보냅니다. 백그라운드 알림 검증을 지원하는 iOS 버전은 메시지를 받은 뒤 현재 사용 중인 계정 또는 게스트 관심목록과 알림 설정을 확인하고 표시합니다. 영화 제목의 잠금 화면 노출은 기기 알림 설정을 따릅니다. 관심 영화 해제, 로그아웃, 설정 변경 후에는 현재 설정에 필요한 주제만 유지하며, 연결이 끊겨 구독 변경에 실패하면 다시 시도합니다.</dd>
             <dt>신규 영화 등록 푸시 알림</dt>
             <dd>설정에서 신규 영화 등록 알림과 기기 알림을 허용하면, 앱은 FCM의 공용 신규 영화 알림 주제를 구독합니다. 새 영화가 등록된 경우 서버는 오전 10시(한국 시간)에 추가된 영화의 수를 발송합니다. 알림을 끄면 구독을 해제하며, 기기가 오프라인이면 다시 연결한 뒤 반영될 수 있습니다. iOS에서는 운영체제의 백그라운드 실행 조건과 네트워크 상태에 따라 메시지가 늦게 도착하거나 전달되지 않을 수 있습니다.</dd>
             <dt>앱 오류와 진단 (Firebase Crashlytics)</dt>
             <dd>앱이 비정상 종료되면 Google의 Firebase Crashlytics가 오류 위치와 호출 기록, 오류 시점의 앱 실행 상태, 앱 버전, 기기 모델과 운영체제 정보, 설치 식별자를 수집합니다. 가람랩은 오류 원인과 영향을 받은 설치 범위를 파악하고 앱의 안정성을 개선하는 데 이 정보를 사용합니다.</dd>
             <dt>앱 이용 통계 (Google Analytics for Firebase)</dt>
-            <dd>앱 이용 통계가 활성화된 환경에서는 Google Analytics for Firebase가 첫 실행, 앱 열기·업데이트, 이용 시간과 같은 자동 이벤트와 앱 설치 식별자, 앱 버전, 기기 모델, 운영체제, 국가·지역 단위의 대략적인 위치 정보를 처리합니다. 가람랩은 기능 이용 현황을 파악하고 앱을 개선하는 데 이 정보를 사용합니다. Analytics와 Crashlytics를 함께 사용하는 환경에서는 오류 직전의 자동 이벤트가 오류 분석에 사용될 수 있습니다. 현재 테스트용 Firebase 프로젝트에는 Google Analytics 속성이 연결되어 있지 않습니다.</dd>
+            <dd>Google Analytics for Firebase는 게스트 이용을 포함해 앱 실행·업데이트, 이용 시간, 알림 열기, 앱 오류 발생과 같은 자동 이벤트를 처리합니다. 앱 설치 단위 식별자, 앱 버전, 기기 모델과 운영체제, 접속 IP 주소로 추정한 국가·지역·도시 수준의 위치도 사용합니다. Google Analytics는 위치 추정에 사용한 IP 주소를 기록하거나 저장하지 않습니다. 가람랩은 이용 현황을 파악하고 앱을 개선하는 데 이 정보를 사용합니다. 오류 직전의 자동 이벤트는 Crashlytics 오류를 분석하는 데 쓰일 수 있습니다. 앱은 광고 식별자 수집과 광고 개인 최적화 신호를 끈 설정으로 동작합니다. <a href="https://support.google.com/firebase/answer/6318039?hl=ko">Google Analytics for Firebase 수집 안내</a></dd>
             <dt>홈 화면 위젯</dt>
             <dd>위젯을 추가하면 관심 영화의 제목과 가장 가까운 확정 개봉일을 사용해 D-Day를 표시합니다.</dd>
             <dt>캘린더 추가</dt>
             <dd>관심목록에 저장했고 한국 극장 개봉일을 검증한 작품의 확정 개봉일이 오늘 또는 그 이후이면 캘린더에 추가할 수 있습니다. 캘린더 추가를 선택하면 영화 제목과 개봉일을 기기의 캘린더 편집기에 전달합니다. 편집기에서 일정 저장을 선택한 경우에는 해당 캘린더의 보관·동기화 설정이 적용됩니다.</dd>
             <dt>영화 포스터</dt>
-            <dd>포스터를 표시할 때 기기가 KMDb, TheTVDB 또는 Wikimedia Commons의 이미지 서버에 접속합니다. 해당 서버는 이미지 요청을 처리하는 과정에서 접속 IP 주소와 앱 접속 정보를 받을 수 있습니다.</dd>
+            <dd>포스터를 표시할 때 기기가 KMDb, TheTVDB 또는 Wikimedia Commons의 이미지 서버에 접속할 수 있습니다. 해당 서버는 이미지 요청을 처리하는 과정에서 접속 IP 주소와 앱 접속 정보를 받을 수 있습니다. 내려받은 포스터는 기기의 앱 캐시에 임시 저장될 수 있습니다.</dd>
+            <dt>극장 예매와 예고편 검색</dt>
+            <dd>영화 상세에서 CGV 또는 메가박스 검색 링크를 누르면 선택한 영화 제목이 해당 극장의 검색 주소에 포함됩니다. 롯데시네마 링크는 극장 예매 페이지를 엽니다. 예고편 검색 링크를 누르면 영화 제목과 ‘예고편’ 검색어를 YouTube에 전달합니다. 외부 앱이나 웹사이트에서 이루어지는 검색, 로그인, 예매와 결제에는 해당 서비스의 개인정보처리방침이 적용됩니다.</dd>
           </dl>
         </section>
         <section aria-labelledby="firebase">
-          <h2 id="firebase">Firebase와 정보 처리 위치</h2>
-          <p>가람랩은 Google의 Firebase를 이용해 로그인, 계정 데이터 동기화와 삭제, 개봉일 변경 푸시 알림 전달을 처리합니다. 로그인 또는 재인증을 선택하면 위 로그인 정보가 암호화된 네트워크를 통해 미국의 Firebase Authentication으로 전송되어 인증과 보안에 사용됩니다. 계정 기능을 사용하지 않으려면 로그인 없이 개봉 일정과 기기 내 관심목록을 이용할 수 있습니다.</p>
-          <p>현재 개발 앱이 연결하는 Cloud Firestore 데이터베이스는 대한민국 서울 리전에 있습니다. 계정 동기화를 이용하면 계정별 동기화 정보가 그 리전에 저장됩니다. 출시용 데이터베이스의 위치가 달라지는 경우 적용 전에 이 페이지에 안내합니다.</p>
-          <p>오류 진단 정보와 활성화된 환경의 앱 이용 통계는 Google의 서비스로 암호화되어 전송되며, Google의 국외 처리 시설에서 처리될 수 있습니다. 가람랩은 Crashlytics와 Analytics에 로그인 계정 ID, 이메일, 검색어 또는 관심목록을 별도로 전달하지 않습니다. 앱은 Analytics의 광고 식별자 수집과 광고 개인 최적화를 사용하지 않도록 설정되어 있습니다. <a href="https://support.google.com/firebase/answer/6318039?hl=ko">Google Analytics for Firebase 수집 안내</a>에서 자동 수집 항목을 확인할 수 있습니다.</p>
-          <p>Firebase 서비스에 연결할 때 전송 구간을 암호화합니다. 앱의 계정별 동기화 정보는 해당 계정으로 로그인한 경우에만 읽고 변경할 수 있도록 접근을 제한합니다. Firebase의 보안과 정보 처리 방식은 <a href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호 및 보안 안내</a>에서 확인할 수 있습니다.</p>
+          <h2 id="firebase">처리위탁과 국외 이전</h2>
+          <p>가람랩은 아래 업무에 Google의 Firebase와 Google Analytics를 이용합니다. 앱이 각 서비스에 연결할 때 해당 정보를 암호화된 네트워크로 전송합니다. Google의 개인정보 문의는 <a href="mailto:googlekrsupport@google.com">googlekrsupport@google.com</a>으로 할 수 있습니다.</p>
+          <dl>
+            <dt>계정 인증 · Firebase Authentication</dt>
+            <dd>가입, 로그인, 이메일 주소 확인, 비밀번호 재설정, 재인증 시 위 로그인 정보를 미국에서 처리합니다. 로그인하지 않고도 개봉 일정과 기기 내 관심목록을 이용할 수 있습니다. 로그인하지 않으면 계정 동기화 기능을 이용할 수 없습니다.</dd>
+            <dt>계정 동기화와 삭제 · Cloud Firestore, Cloud Functions</dt>
+            <dd>계정 동기화 정보를 대한민국 서울 리전에 저장합니다. 앱에서 계정 삭제를 요청하면 서울 리전의 함수가 계정 식별자와 재인증 정보를 확인하고 동기화 데이터와 인증 계정을 삭제합니다. Firebase는 이 요청을 처리하기 위해 접속 IP 주소 등 호출 정보를 사용할 수 있습니다.</dd>
+            <dt>알림 전송, 오류 진단, 이용 통계 · FCM, Crashlytics, Google Analytics</dt>
+            <dd>앱을 실행하거나 알림을 구독할 때, 앱 이용 이벤트가 발생하거나 오류 보고를 전송할 때 위에 적은 알림·오류·이용 통계 정보가 Google로 전송됩니다. 서비스에 따라 미국을 포함한 국외 처리 시설에서 처리될 수 있습니다. iOS 원격 알림 전달에는 Apple 푸시 알림 서비스가 사용됩니다. 서비스별 처리 기간은 아래 보관과 삭제에서 확인할 수 있습니다. <a href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호 및 보안 안내</a></dd>
+          </dl>
+          <p>기기에서 알림 표시를 끄거나 앱에서 알림 주제 구독을 해제할 수 있습니다. 앱 설치 등록과 자동 이용 통계·오류 진단은 알림 표시 설정과 별도로 동작합니다. 처리 정지나 국외 이전 거부에 관한 요청은 가람랩 개인정보 문의 담당에게 보내 주세요.</p>
+          <p>앱의 계정별 동기화 정보는 해당 계정으로 로그인한 경우에만 읽고 변경할 수 있도록 접근을 제한합니다. 삭제 처리 중이거나 삭제를 완료한 계정의 기존 세션은 서버 동기화 정보에 접근할 수 없도록 차단합니다.</p>
+        </section>
+        <section aria-labelledby="analytics-sharing">
+          <h2 id="analytics-sharing">앱 이용 통계의 제3자 제공</h2>
+          <p>가람랩은 Google Analytics의 ‘Google 제품 및 서비스’ 공유 설정을 사용합니다. 이 설정에 따라 Google은 가람랩을 위한 통계 처리와 별도로, 아래 정보를 자사의 목적으로 처리합니다.</p>
+          <dl>
+            <dt>제공받는 자</dt>
+            <dd>Google LLC(미국). 문의는 <a href="mailto:googlekrsupport@google.com">googlekrsupport@google.com</a>으로 할 수 있습니다.</dd>
+            <dt>이용 목적</dt>
+            <dd>Google 제품과 서비스의 개선. <a href="https://support.google.com/analytics/answer/9024351?hl=ko">Google 안내</a>에는 검색 결과 개선, 광고의 무효 트래픽 감지, 분석과 광고 개인 최적화에 쓰는 모델 개발이 예로 나와 있습니다. MovieCalendar는 광고 개인 최적화 신호를 끈 설정으로 동작합니다.</dd>
+            <dt>제공 항목</dt>
+            <dd>앱 실행·이용·알림·오류 이벤트, 앱 설치 단위 식별자, 앱 버전, 기기 모델과 운영체제, 접속 IP 주소로 추정한 국가·지역·도시 수준의 위치. 앱은 이름과 이메일을 이 통계에 넣지 않습니다.</dd>
+            <dt>제공 시기와 방법</dt>
+            <dd>앱을 이용하는 동안 이벤트가 발생하면 암호화된 네트워크로 전송합니다. 미국을 포함한 국외 시설에서 처리될 수 있습니다.</dd>
+            <dt>보유와 이용 기간</dt>
+            <dd>Google이 자사의 목적으로 처리하는 정보에는 <a href="https://policies.google.com/technologies/retention?hl=ko">Google의 보관 기준</a>이 적용됩니다.</dd>
+            <dt>거부 방법</dt>
+            <dd>앱에는 이용 통계를 끄는 설정이 없습니다. 제공을 원하지 않으면 앱을 삭제해 이후의 전송을 멈출 수 있습니다. 이미 전송된 정보에 관한 요청은 <a href="mailto:contact@garamlab.com">contact@garamlab.com</a>으로 보내 주세요.</dd>
+          </dl>
+          <p>참여 모델링과 비즈니스 통계에는 집계·익명화 처리가 적용되며, 기술 지원을 요청한 경우 Google 지원 담당자가 Analytics 데이터에 접근할 수 있습니다. <a href="https://support.google.com/analytics/answer/1011397?hl=ko">Google Analytics 데이터 공유 설정 안내</a></p>
         </section>
         <section aria-labelledby="web">
           <h2 id="web">웹 방문과 문의</h2>
-          <p>이 문서 사이트는 GitHub Pages에서 제공됩니다. GitHub는 사이트 보안을 위해 방문자의 IP 주소를 기록하고 보관합니다. GitHub의 처리 방법은 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a>에서 확인할 수 있습니다.</p>
-          <p>문의 메일을 보내면 발신 이메일 주소와 본문에 적은 정보를 접수합니다. 가람랩은 내용을 확인하고 처리 결과에 회신하는 데 사용합니다. 문의 메일의 수신과 회신에는 Google Gmail을 사용합니다. <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>에서 메일 서비스의 정보 처리 방식을 확인할 수 있습니다.</p>
+          <p>이 문서는 GitHub Pages(garam918.github.io)와 Cloudflare(garamlab.com)에서 제공됩니다. 접속한 사이트에 따라 GitHub 또는 Cloudflare가 방문 IP 주소와 접속 정보를 사이트 제공과 보안에 사용하며, 미국을 포함한 국외 시설에서 처리할 수 있습니다. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보처리방침</a></p>
+          <p>문의나 삭제 요청을 보내면 가람랩은 발신 이메일 주소와 본문에 적은 정보를 접수, 본인 확인과 결과 회신에 사용합니다. 받은 메일은 Cloudflare의 이메일 전달 서비스를 거쳐 Google Gmail로 수신하며, 회신에도 Gmail을 사용합니다. 메일은 두 회사의 국외 시설에서 처리될 수 있습니다. <a href="https://www.cloudflare.com/ko-kr/privacypolicy/">Cloudflare 개인정보처리방침</a> <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a></p>
         </section>
         <section aria-labelledby="retention">
           <h2 id="retention">보관과 삭제</h2>
           <ul>
             <li>기기에 저장한 목록과 설정은 앱에서 해당 항목을 정리하거나 기기의 앱 데이터를 삭제할 때까지 보관합니다. Android에서는 기기 설정에서 MovieCalendar의 앱 데이터를 지울 수 있습니다. 기기 백업에는 운영체제와 앱의 백업 설정이 적용됩니다.</li>
-            <li>계정과 동기화 정보는 계정 삭제 요청을 처리할 때까지 보관합니다. 요청을 처리할 때 로그인 계정과 서버의 관심목록, 팔로우, 알림 설정 및 동기화 기록을 삭제합니다. 계정 식별자와 처리 시각은 기존 세션의 접근을 차단하고 삭제 완료를 확인하는 데 필요한 기간 동안 보관합니다. 자동 만료가 설정된 환경에서는 삭제 완료 24시간 후 만료 대상으로 지정합니다.</li>
+            <li>계정 삭제 요청을 처리할 때 로그인 계정과 서버의 관심목록, 팔로우, 알림 설정 및 동기화 기록을 삭제합니다. 기존 로그인 세션을 차단하는 데 필요한 계정 식별자와 처리 시각은 삭제 완료 24시간 후 자동 삭제 대상으로 지정합니다. 실제 정리 시점은 Firestore 자동 삭제가 실행되는 시점에 따릅니다. 장애 복구용 Firestore 시점 복구 기록에는 삭제 이전 상태가 최대 7일간 남을 수 있습니다.</li>
             <li>Firebase Authentication은 보안에 쓰이는 접속 IP 기록을 수 주간 보관할 수 있습니다. Firebase 안내에 따르면 삭제 요청을 받은 인증 정보는 서비스 시스템과 백업에서 180일 이내에 제거됩니다.</li>
-            <li>Google은 Crashlytics의 오류 호출 기록과 관련 설치 식별자를 90일 동안 보관한 뒤 삭제 절차를 시작합니다. Analytics가 활성화된 경우 사용자·이벤트 단위 데이터에는 연결된 Analytics 속성의 <a href="https://support.google.com/analytics/answer/7667196?hl=ko">데이터 보관 설정</a>이 적용됩니다.</li>
+            <li>FCM 등록은 앱 설치 단위로 관리됩니다. Google은 Firebase 설치 식별자 삭제 요청 후 180일 이내에 이에 연결된 FCM 서비스의 데이터를 삭제한다고 안내합니다. 앱 계정 삭제 후에도 설치 단위의 푸시 등록과 SDK 진단·통계는 각 서비스의 보관 기준을 따릅니다. <a href="https://firebase.google.com/support/privacy">Firebase 서비스별 보관 안내</a></li>
+            <li>Google은 Crashlytics 오류 호출 기록과 관련 설치 식별자를 90일 동안 보관한 뒤 삭제 절차를 시작합니다.</li>
+            <li>가람랩의 Analytics 속성은 이벤트 단위 데이터를 2개월, 사용자 단위 데이터를 14개월 보관하도록 설정돼 있습니다. 새 활동이 있으면 해당 사용자의 보관 기간이 다시 시작됩니다. 이 기간은 이미 집계된 표준 보고서에 적용되는 기간과 구분됩니다. <a href="https://support.google.com/analytics/answer/7667196?hl=ko">Google Analytics 데이터 보관 안내</a></li>
             <li>캘린더에 저장한 일정은 해당 캘린더에서 삭제할 수 있습니다.</li>
             <li>문의에 필요한 정보는 요청 처리가 끝날 때까지 보관한 뒤 메일함에서 삭제합니다. 관계 법령에 따라 보관 의무가 생기는 경우 규정된 기간 동안 보관합니다.</li>
           </ul>
         </section>
         <section aria-labelledby="requests">
           <h2 id="requests">권리 행사와 연락처</h2>
-          <p>이용자와 법정대리인은 개인정보의 열람, 정정, 삭제 또는 처리 정지를 요청할 수 있습니다. 삭제 요청을 포함한 개인정보 문의는 가람랩 개인정보 문의 담당(<a href="mailto:dev.garam918@gmail.com">dev.garam918@gmail.com</a>)으로 보내 주세요. 요청 내용과 회신 가능한 주소를 알려주시면 필요한 범위에서 본인 또는 대리인 여부를 확인하고 처리 결과를 안내합니다.</p>
+          <p>이용자와 법정대리인은 개인정보의 열람, 정정, 삭제, 처리 정지 또는 동의 철회를 요청할 수 있습니다. 만 16세 미만 이용자의 정보가 처리된 경우에도 이 경로로 문의할 수 있습니다. 요청 내용과 회신 가능한 주소를 알려주시면 필요한 범위에서 본인 또는 대리인 여부를 확인하고 처리 결과를 안내합니다. 가람랩 개인정보 문의 담당 <a href="mailto:contact@garamlab.com">contact@garamlab.com</a></p>
           <p><a href="../account-deletion/">계정 삭제 요청 페이지</a>에서 이메일로 삭제를 요청할 수 있습니다. 앱 내 삭제를 지원하는 버전에서는 계정 화면에서도 삭제를 요청할 수 있습니다.</p>
         </section>
         <section aria-labelledby="changes">
           <h2 id="changes">방침 변경</h2>
-          <p>2026년 12월 19일 개정에서는 이메일 가입, 비밀번호 로그인과 재설정에 사용하는 정보를 안내합니다.</p>
+          <p>2026년 12월 24일 개정에서는 제공하는 계정 생성·로그인 방식, 대상 연령, 실제 이용 통계 수집과 Google의 제품 개선용 이용, 외부 예매·예고편 링크, 국외 처리와 삭제 후 보관 기준을 안내합니다.</p>
           <p>개인정보 처리 방식이 달라지면 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
+          <p>2026년 12월 19일 개정에서는 이메일 가입, 비밀번호 로그인과 재설정에 사용하는 정보를 안내합니다.</p>
           <p>2026년 12월 12일 개정에서는 앱 시작 시 푸시 등록, 신규 영화 알림과 시스템 캘린더 추가 조건을 안내합니다.</p>
           <p>2026년 11월 29일 개정에서는 Firebase Crashlytics의 오류 진단과 Google Analytics for Firebase를 사용할 때의 앱 이용 통계 처리를 안내합니다.</p>
           <p>2026년 11월 28일 개정에서는 Firebase Cloud Messaging을 이용한 개봉일 변경 푸시 알림을 안내합니다.</p>
